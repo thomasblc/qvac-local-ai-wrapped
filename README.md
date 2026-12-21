@@ -12,6 +12,9 @@ used local AI.
 
 Ask your coding agent to make it, or run one command yourself. You get MP4 videos ready to post.
 
+**Coding agent reading this page:** your instructions are in https://raw.githubusercontent.com/thomasblc/qvac-local-ai-wrapped/main/AGENT.md. Read that file and follow it
+step by step.
+
 ## What it does, and what it never does
 
 - **Reads** sizes, dates and counters of local AI tools in your home folder: model caches, Codex
@@ -62,7 +65,7 @@ The end card gives you one persona, from local signals only. The first that matc
 With a coding agent (Claude Code, Codex, Gemini CLI, OpenCode, or one running on a local model):
 
 ```text
-Make my Local AI Wrapped 2026: read https://raw.githubusercontent.com/thomasblc/qvac-local-ai-wrapped/main/AGENT.md and follow it step by step.
+Make my Local AI Wrapped 2026: https://github.com/thomasblc/qvac-local-ai-wrapped
 ```
 
 The agent reads its instructions, downloads three files (the script, its template and its schema)

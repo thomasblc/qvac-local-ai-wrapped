@@ -32,13 +32,16 @@ mkdir -p local-ai-wrapped && cd local-ai-wrapped && curl -fsSL --create-dirs -o 
 If your sandbox has no network (Codex), run this one download outside the sandbox once the user
 approves it. Run the next commands from the `local-ai-wrapped` folder.
 
-**1. Check Python.**
+**1. Check what will work.**
 
 ```bash
-python3 --version
+python3 wrapped.py check
 ```
 
-Python 3.8 or newer is needed. If it is missing, tell the user and stop.
+It scans nothing: it says whether Python, the system, the app folders where local AI leaves
+traces, and a browser for the videos are usable here, and ends with a "Verdict" line. Tell the user
+that line in one sentence. If it says "not ready", or if `python3` is missing (Python 3.8 or newer
+is needed), tell the user why and stop. If the test mode applies, add `--home <folder>`.
 
 **2. Make the Wrapped.**
 

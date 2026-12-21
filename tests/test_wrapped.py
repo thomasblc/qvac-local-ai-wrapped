@@ -279,6 +279,26 @@ class Sandbox(unittest.TestCase):
         self.assertEqual(r.returncode, 1)
         self.assertIn("Skipped", r.stderr)
 
+    def test_check_says_what_will_work(self):
+        # Before any scan: folders readable or not, browser or sandbox, a verdict. No number from the data.
+        with tempfile.TemporaryDirectory() as tmp:
+            home = Path(tmp) / "home"
+            make_fixtures.build(home)
+            (home / ".lmstudio").chmod(0)
+            try:
+                env = dict(os.environ, CODEX_SANDBOX="seatbelt")
+                r = subprocess.run([sys.executable, str(ROOT / "wrapped.py"), "check", "--home", str(home)],
+                                   capture_output=True, text=True, env=env, timeout=60)
+            finally:
+                (home / ".lmstudio").chmod(0o755)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertIn("QVAC data: readable", r.stdout)
+            self.assertIn("LM Studio: access refused", r.stdout)
+            self.assertIn("inside an agent sandbox", r.stdout)
+            self.assertIn("Verdict: ready, 5 of 7 places readable. 1 refused", r.stdout)
+            for c in make_fixtures.CANARIES:
+                self.assertNotIn(c, r.stdout)
+
     def test_message_hands_over_the_command(self):
         # No video inside a sandbox: the message for the agent gives the user the command to run instead.
         with tempfile.TemporaryDirectory() as tmp:

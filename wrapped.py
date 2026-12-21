@@ -1310,6 +1310,48 @@ def coverage(data, home):
     return lines
 
 
+def preflight(home):
+    """Before any scan: what will work here. Reads nothing but whether a few app folders can be
+    listed, and prints no number from them. Returns the exit code: 0 ready, 1 not ready."""
+    print("Local AI Wrapped check: nothing scanned, nothing written.")
+    print("Python %d.%d: OK." % sys.version_info[:2])
+    if os.name == "nt":
+        print("Windows: not supported yet (macOS and Linux only).\nVerdict: not ready.")
+        return 1
+    print("System: %s: OK." % ("macOS" if sys.platform == "darwin" else "Linux"))
+    print("Places where local AI leaves traces:")
+    readable = refused = 0
+    for label, rel in COVERAGE_PROBES:
+        try:
+            os.listdir(str(home / rel))
+            state = "readable"
+            readable += 1
+        except PermissionError:
+            state = "access refused (sandbox or a macOS privacy setting)"
+            refused += 1
+        except OSError:
+            state = "not on this machine"
+        print("  %s: %s" % (label, state))
+    if in_agent_sandbox():
+        print("Videos: inside an agent sandbox. The scan works here, but the videos need the command run "
+              "outside the sandbox (the user approves it), or Save video in the page.")
+    elif find_chrome():
+        print("Videos: a local Chrome, Chromium, Edge or Brave was found: OK.")
+    else:
+        print("Videos: no Chrome, Chromium, Edge or Brave found. The animation works; save the video from "
+              "the page in Chrome or Safari.")
+    total = len(COVERAGE_PROBES)
+    if readable == 0 and refused == 0:
+        print("Verdict: ready, but no local AI app folder was found: the Wrapped will be short.")
+    elif refused:
+        print("Verdict: ready, %d of %d places readable. %d refused: allow access, or run the command "
+              "outside the sandbox or in your own terminal, or those cards may be empty." % (readable, total, refused))
+    else:
+        print("Verdict: ready, %d of %d places readable." % (readable, total))
+    print("Next: python3 wrapped.py all --open")
+    return 0
+
+
 def cards_with_data(data):
     m, li, q = data["local_models"], data["local_inference"], data["qvac"]
     return sum([bool(m["measured"] and m["count"]),
@@ -1710,6 +1752,8 @@ def main(argv=None):
     al.add_argument("--open", action="store_true", help="open the animation in the default browser")
     al.add_argument("--no-video", action="store_true", help="skip the MP4 videos and PNG cards")
     al.add_argument("--name", help="a name drawn on the cards (not stored in wrapped.json)")
+    ck = sub.add_parser("check", help="before scanning: say what will work here (folders, browser, sandbox)")
+    ck.add_argument("--home", help="folder to check instead of your home folder (tests)")
     c = sub.add_parser("collect", help="scan this machine and write out/wrapped.json")
     _scan_args(c)
     c.add_argument("--out", default=str(OUT / "wrapped.json"))
@@ -1754,6 +1798,9 @@ def main(argv=None):
                 rerun = "python3 wrapped.py " + shlex.join(a for a in (argv if argv is not None else sys.argv[1:]))
             _agent_message(data, home, made, opened, not args.no_video, rerun)
         return 0
+
+    if args.cmd == "check":
+        return preflight(Path(args.home).expanduser().resolve() if args.home else Path.home())
 
     if args.cmd == "collect":
         data, home = _scan(args)
