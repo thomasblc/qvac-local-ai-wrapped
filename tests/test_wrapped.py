@@ -293,7 +293,7 @@ class Sandbox(unittest.TestCase):
                 (home / ".lmstudio").chmod(0o755)
             self.assertEqual(r.returncode, 0, r.stderr)
             self.assertIn("QVAC data: readable", r.stdout)
-            self.assertIn("LM Studio: access refused", r.stdout)
+            self.assertIn("LM Studio: refused by the agent's sandbox", r.stdout)
             self.assertIn("inside an agent sandbox", r.stdout)
             self.assertIn("Verdict: ready, 5 of 7 places readable. 1 refused", r.stdout)
             for c in make_fixtures.CANARIES:

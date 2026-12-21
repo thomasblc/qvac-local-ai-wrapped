@@ -1278,8 +1278,7 @@ def coverage(data, home):
             os.stat(str(home / rel))
             os.listdir(str(home / rel))
         except PermissionError:
-            lines.append("%s: permission denied. Allow access to that folder, or run the command in your "
-                         "own terminal." % label)
+            lines.append("%s: %s" % (label, _refusal()))
         except OSError:
             pass
     for name in sorted(SCAN["denied"]):
@@ -1310,6 +1309,15 @@ def coverage(data, home):
     return lines
 
 
+def _refusal():
+    if in_agent_sandbox():
+        return "refused by the agent's sandbox; the run outside the sandbox can read it."
+    if sys.platform == "darwin":
+        return ("refused by macOS. Allow the app that runs this (Terminal, your agent) in System Settings > "
+                "Privacy & Security > Files and Folders, or run the command in your own terminal.")
+    return "permission denied. Allow access to that folder, or run the command in your own terminal."
+
+
 def preflight(home):
     """Before any scan: what will work here. Reads nothing but whether a few app folders can be
     listed, and prints no number from them. Returns the exit code: 0 ready, 1 not ready."""
@@ -1327,7 +1335,7 @@ def preflight(home):
             state = "readable"
             readable += 1
         except PermissionError:
-            state = "access refused (sandbox or a macOS privacy setting)"
+            state = _refusal()
             refused += 1
         except OSError:
             state = "not on this machine"
@@ -1579,10 +1587,27 @@ def videos(html_path, formats=("9x16", "4x5", "1x1"), name=None):
     return made
 
 
+_SANDBOXED = []
+
+
 def in_agent_sandbox():
-    """Codex (CODEX_SANDBOX=seatbelt) and Gemini CLI (SANDBOX) set these inside their sandboxes,
-    where a browser cannot start: it aborts, and macOS shows the user a crash dialog."""
-    return bool(os.environ.get("CODEX_SANDBOX") or os.environ.get("SANDBOX"))
+    """True inside an agent's sandbox, where a browser cannot start: it aborts, and macOS shows
+    the user a crash dialog. Codex's CLI (CODEX_SANDBOX=seatbelt) and Gemini CLI (SANDBOX) say so
+    in the environment; the Codex app does not, so on macOS the system is asked directly whether
+    this process runs under a sandbox profile (sandbox_check in libSystem)."""
+    if not _SANDBOXED:
+        flag = bool(os.environ.get("CODEX_SANDBOX") or os.environ.get("SANDBOX"))
+        if not flag and sys.platform == "darwin":
+            try:
+                import ctypes
+                check = ctypes.CDLL("/usr/lib/libSystem.dylib").sandbox_check
+                check.restype = ctypes.c_int
+                check.argtypes = [ctypes.c_int, ctypes.c_char_p, ctypes.c_int]
+                flag = check(os.getpid(), None, 0) == 1
+            except (OSError, AttributeError, TypeError):
+                flag = False
+        _SANDBOXED.append(flag)
+    return _SANDBOXED[0]
 
 
 def cards(html_path, name=None):
