@@ -19,6 +19,26 @@ one command and relay what it says.
 4. **Do not change anything.** Never edit a file in this folder, never estimate a number. A card
    without data stays hidden.
 
+## Before you start
+
+Know these points before the first command, so it works on the first try. If one of them fails,
+tell the user in one line.
+
+- **System.** macOS or Linux. Windows is not supported yet: tell the user and stop.
+- **Python 3.8 or newer.** Nothing to install: the script uses only Python's standard library.
+- **Network, once.** Step 0 downloads three files from GitHub. If your commands have no network
+  (some agents run them in a sandbox), ask the user to approve that one download, or save the three
+  files byte for byte with your own web tool. Never retype or rewrite them.
+- **Step 2 runs outside any sandbox.** It reads the app folders in the user's home and starts a
+  local browser to make the videos; an agent sandbox blocks both, and a browser started inside one
+  crashes. If your commands run in a sandbox (Codex does by default), ask the user once to run step 2
+  outside it, from the start, rather than running it inside first. Agents that run commands without
+  a sandbox (Claude Code, OpenCode) have nothing to do.
+- **A browser for the videos:** Chrome, Chromium, Edge or Brave. Without one, the animation still
+  works, and the user presses Save video in the page (Chrome or Safari).
+- **A folder you can write in.** Step 0 makes `local-ai-wrapped` in the current folder; the script
+  then writes only to its `out/` folder.
+
 ## Steps
 
 **0. Get the script** (skip if `wrapped.py` is already in the current folder). Three files, from
@@ -29,8 +49,8 @@ schema. No clone, nothing else.
 mkdir -p local-ai-wrapped && cd local-ai-wrapped && curl -fsSL --create-dirs -o wrapped.py https://raw.githubusercontent.com/thomasblc/qvac-local-ai-wrapped/main/wrapped.py -o template/wrapped.html https://raw.githubusercontent.com/thomasblc/qvac-local-ai-wrapped/main/template/wrapped.html -o schema/wrapped.schema.json https://raw.githubusercontent.com/thomasblc/qvac-local-ai-wrapped/main/schema/wrapped.schema.json
 ```
 
-If your sandbox has no network (Codex), run this one download outside the sandbox once the user
-approves it. Run the next commands from the `local-ai-wrapped` folder.
+Without network, see "Network, once" above. Run the next commands from the `local-ai-wrapped`
+folder.
 
 **1. Check what will work.**
 
@@ -54,11 +74,10 @@ and saves the MP4 videos and PNG cards with a local Chrome, Chromium, Edge or Br
 few seconds to about a minute. If the user gave you a folder to scan instead of their home (test
 mode), add `--home <folder> --today <YYYY-MM-DD>`.
 
-If the output says "Skipped videos", your sandbox stopped the browser that makes the videos and
-opens the animation. If your tool can run a command outside the sandbox once the user approves it
-(in Codex: run it again with escalated permissions), run the same command again that way, once, so
-the user gets everything without a terminal. Ask for nothing wider than that one command. If you
-cannot, the script's message tells the user how to get the videos.
+If your commands run in a sandbox, run this one outside it, with the user's approval (in Codex:
+escalated permissions), as "Before you start" says. Ask for nothing wider than this one command.
+If it ran inside a sandbox anyway, the output says "Skipped videos": run the same command again
+outside it, once. If you cannot, the script's message tells the user how to get the videos.
 
 **3. Send the message it wrote for you.** The output ends with a block that starts with
 "FOR THE AGENT" (read it: inside a sandbox it asks you to run the command again first), then a
