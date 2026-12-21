@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; font-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; media-src blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Local AI Wrapped 2026</title>
+<style>
+@font-face { font-family: Geist; src: url(%%FONT%%) format("woff2"); font-weight: 100 900; font-display: block; }
+:root {
+  --bg: #0C0F0E; --surface: #131816; --raised: #1B211F; --line: rgba(236,241,238,0.12);
+  --ink: #ECF1EE; --dim: #8C9895; --acqua: #18E3C1; --ratio: 1080/1920;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font: 400 14px/1.5 Geist, system-ui, sans-serif; }
+.wrap { min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 24px 16px; }
+.stage-wrap { height: min(calc(100vh - 168px), 1200px); aspect-ratio: var(--ratio); max-width: calc(100vw - 32px); }
+#stage { width: 100%; height: 100%; display: block; border-radius: 12px; background: var(--bg); box-shadow: 0 0 0 1px var(--line); }
+.bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; }
+.seg { display: inline-flex; padding: 4px; gap: 4px; background: var(--surface); border-radius: 8px; box-shadow: inset 0 0 0 1px var(--line); }
+button { font: 500 14px/1 Geist, system-ui, sans-serif; color: var(--ink); background: transparent; border: 0; border-radius: 8px; min-height: 40px; padding: 0 16px; cursor: pointer; transition: background-color 160ms ease, color 160ms ease, opacity 160ms ease; }
+.seg button { min-height: 32px; padding: 0 12px; color: var(--dim); }
+.seg button:hover { color: var(--ink); background: var(--raised); }
+.seg button[aria-pressed="true"] { color: var(--bg); background: var(--ink); }
+.ghost { background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+.ghost:hover { background: var(--raised); }
+.primary { background: var(--acqua); color: var(--bg); }
+.primary:hover { background: #4BEBD0; }
+button:active { transform: translateY(1px); }
+button:focus-visible { outline: 2px solid var(--acqua); outline-offset: 2px; }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+.name { font: 400 14px/1 Geist, system-ui, sans-serif; color: var(--ink); background: var(--bg); border: 0; border-radius: 8px; min-height: 40px; width: 16ch; padding: 0 12px; box-shadow: inset 0 0 0 1px var(--line); transition: box-shadow 160ms ease; }
+.name::placeholder { color: var(--dim); }
+.name:hover { box-shadow: inset 0 0 0 1px rgba(236,241,238,0.24); }
+.name:focus-visible { outline: 2px solid var(--acqua); outline-offset: 2px; }
+.name[aria-invalid="true"] { box-shadow: inset 0 0 0 1px #FF8A80; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.status { margin: 0; color: var(--dim); font-size: 13px; min-height: 20px; }
+.foot { display: flex; align-items: center; gap: 16px; }
+.foot img { width: 140px; height: auto; display: block; }
+#empty { display: none; text-align: center; max-width: 48ch; }
+#empty h1 { font: 500 24px/1.25 Geist, system-ui, sans-serif; margin: 0 0 12px; }
+#empty code { font: 500 14px/1.5 Geist, system-ui, sans-serif; color: var(--acqua); background: var(--surface); padding: 4px 8px; border-radius: 8px; }
+#empty label { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; margin-top: 24px; border-radius: 8px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); cursor: pointer; font-weight: 500; }
+#empty label:focus-within { outline: 2px solid var(--acqua); outline-offset: 2px; }
+#empty input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.is-empty #empty { display: block; }
+.is-empty .stage-wrap, .is-empty .bar, .is-empty .status { display: none; }
+.is-export, .is-export body { overflow: hidden; }
+.is-export .wrap { padding: 0; gap: 0; display: block; }
+.is-export .bar, .is-export .status, .is-export .foot { display: none; }
+.is-export .stage-wrap { height: auto; max-width: none; aspect-ratio: auto; }
+.is-export #stage { width: auto; height: auto; border-radius: 0; box-shadow: none; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section id="empty">
+    <h1>No data yet</h1>
+    <p>Run <code>python3 wrapped.py all --open</code></p>
+    <label for="file">Open wrapped.json<input id="file" type="file" accept="application/json,.json"></label>
+  </section>
+  <div class="stage-wrap"><canvas id="stage" width="1080" height="1920" role="img" aria-label="Local AI Wrapped 2026"></canvas></div>
+  <div class="bar">
+    <div class="seg" role="group" aria-label="Format">
+      <button type="button" data-fmt="9x16" aria-pressed="true" aria-label="Story, 9 by 16">9:16</button>
+      <button type="button" data-fmt="4x5" aria-pressed="false" aria-label="Post, 4 by 5">4:5</button>
+      <button type="button" data-fmt="1x1" aria-pressed="false" aria-label="Square, 1 by 1">1:1</button>
+    </div>
+    <label for="name" class="sr">Your name</label>
+    <input id="name" class="name" type="text" maxlength="24" autocomplete="off" spellcheck="false" placeholder="Name on card">
+    <button type="button" id="replay" class="ghost">Replay</button>
+    <button type="button" id="save-card" class="ghost">Save card</button>
+    <button type="button" id="save-video" class="primary">Save video</button>
+  </div>
+  <div class="foot">
+    <p id="status" class="status" role="status">Made on this machine. Nothing was uploaded.</p>
+    <img src="%%BADGE%%" alt="Built with QVAC">
+  </div>
+</main>
+<script id="wrapped-data" type="application/json">null</script>
+<script>window.WRAPPED_ASSETS = { font: "%%FONT%%", logo: "%%LOGO%%", badge: "%%BADGE%%" };</script>
+<script>
+/*%%APP%%*/
+</script>
+</body>
+</html>

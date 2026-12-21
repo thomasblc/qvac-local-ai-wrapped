@@ -1,0 +1,337 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "local-ai-wrapped/2",
+  "title": "Local AI Wrapped 2026 data",
+  "description": "Aggregates of local AI use only. No paths, file names, names, emails, URLs, keys, prompts or free text: every string comes from a fixed list.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "year",
+    "generated",
+    "collector",
+    "persona",
+    "local_models",
+    "local_inference",
+    "kept_local",
+    "qvac",
+    "rhythm",
+    "sources"
+  ],
+  "properties": {
+    "schema": {
+      "const": "local-ai-wrapped/2"
+    },
+    "year": {
+      "type": "integer",
+      "minimum": 2026,
+      "maximum": 2026
+    },
+    "generated": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "maxLength": 10
+    },
+    "collector": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "maxLength": 12
+    },
+    "persona": {
+      "enum": [
+        "fabric-builder",
+        "token-keeper",
+        "local-native",
+        "family-loyalist",
+        "runtime-hopper",
+        "night-runner",
+        "model-collector",
+        "local-curious"
+      ]
+    },
+    "local_models": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "measured",
+        "count",
+        "gb",
+        "families",
+        "runtimes"
+      ],
+      "properties": {
+        "measured": {
+          "type": "boolean"
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000000
+        },
+        "gb": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "families": {
+          "type": "array",
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "count"
+            ],
+            "properties": {
+              "name": {
+                "enum": [
+                  "QVAC Psy",
+                  "Qwen",
+                  "Llama",
+                  "Gemma",
+                  "Mistral",
+                  "DeepSeek",
+                  "GPT-OSS",
+                  "Phi",
+                  "Granite",
+                  "SmolLM",
+                  "Nemotron",
+                  "GLM",
+                  "Kimi",
+                  "MiniMax",
+                  "OLMo",
+                  "Whisper",
+                  "Parakeet",
+                  "FLUX",
+                  "Stable Diffusion",
+                  "Wan",
+                  "LTX",
+                  "Bergamot",
+                  "Kokoro",
+                  "Supertonic",
+                  "Embeddings"
+                ]
+              },
+              "count": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000000000
+              }
+            }
+          }
+        },
+        "runtimes": {
+          "type": "array",
+          "maxItems": 7,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "QVAC",
+              "Ollama",
+              "LM Studio",
+              "Hugging Face",
+              "llama.cpp",
+              "Jan",
+              "GPT4All"
+            ]
+          }
+        }
+      }
+    },
+    "local_inference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "measured",
+        "sessions",
+        "requests",
+        "tokens",
+        "tools"
+      ],
+      "properties": {
+        "measured": {
+          "type": "boolean"
+        },
+        "sessions": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000000
+        },
+        "requests": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000000
+        },
+        "tokens": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000000
+        },
+        "tools": {
+          "type": "array",
+          "maxItems": 5,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "opencode",
+              "codex",
+              "claude-code",
+              "ollama",
+              "lm-studio"
+            ]
+          }
+        }
+      }
+    },
+    "kept_local": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "measured",
+        "tokens",
+        "text_mb"
+      ],
+      "properties": {
+        "measured": {
+          "type": "boolean"
+        },
+        "tokens": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000000
+        },
+        "text_mb": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100000000
+        }
+      }
+    },
+    "qvac": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "measured",
+        "projects",
+        "engines",
+        "fabric",
+        "cli",
+        "fabric_source"
+      ],
+      "properties": {
+        "measured": {
+          "type": "boolean"
+        },
+        "projects": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000000
+        },
+        "engines": {
+          "type": "array",
+          "maxItems": 7,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "LLM",
+              "Speech and audio",
+              "Image and video",
+              "Translation",
+              "OCR",
+              "Embeddings",
+              "Vision"
+            ]
+          }
+        },
+        "fabric": {
+          "type": "boolean"
+        },
+        "cli": {
+          "type": "boolean"
+        },
+        "fabric_source": {
+          "type": "boolean"
+        }
+      }
+    },
+    "rhythm": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "measured",
+        "active_days",
+        "longest_streak",
+        "peak_hour",
+        "busiest_month",
+        "weekly"
+      ],
+      "properties": {
+        "measured": {
+          "type": "boolean"
+        },
+        "active_days": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 366
+        },
+        "longest_streak": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 366
+        },
+        "peak_hour": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 23
+        },
+        "busiest_month": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 12
+        },
+        "weekly": {
+          "type": "array",
+          "minItems": 53,
+          "maxItems": 53,
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 7
+          }
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "maxItems": 16,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "models:qvac",
+          "models:ollama",
+          "models:lmstudio",
+          "models:llama.cpp",
+          "models:jan",
+          "models:gpt4all",
+          "models:huggingface",
+          "inference:opencode",
+          "inference:codex",
+          "inference:claude-code",
+          "inference:ollama-log",
+          "inference:lmstudio-chats",
+          "qvac:projects",
+          "qvac:engines",
+          "qvac:cli",
+          "activity:qvac"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "schema": "local-ai-wrapped/2",
+  "year": 2026,
+  "generated": "2026-12-17",
+  "collector": "2.0.0",
+  "persona": "runtime-hopper",
+  "local_models": {
+    "measured": true,
+    "count": 9,
+    "gb": 27.4,
+    "families": [
+      {
+        "name": "Llama",
+        "count": 2
+      },
+      {
+        "name": "QVAC Psy",
+        "count": 1
+      },
+      {
+        "name": "Qwen",
+        "count": 1
+      }
+    ],
+    "runtimes": [
+      "QVAC",
+      "LM Studio",
+      "Ollama",
+      "Hugging Face"
+    ]
+  },
+  "local_inference": {
+    "measured": true,
+    "sessions": 4,
+    "requests": 2,
+    "tokens": 5000,
+    "tools": [
+      "opencode",
+      "codex",
+      "ollama",
+      "lm-studio"
+    ]
+  },
+  "kept_local": {
+    "measured": true,
+    "tokens": 5000,
+    "text_mb": 0.02
+  },
+  "qvac": {
+    "measured": true,
+    "projects": 1,
+    "engines": [
+      "LLM",
+      "Speech and audio",
+      "Image and video"
+    ],
+    "fabric": true,
+    "cli": true,
+    "fabric_source": true
+  },
+  "rhythm": {
+    "measured": true,
+    "active_days": 12,
+    "longest_streak": 2,
+    "peak_hour": 10,
+    "busiest_month": 8,
+    "weekly": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "sources": [
+    "activity:qvac",
+    "inference:codex",
+    "inference:lmstudio-chats",
+    "inference:ollama-log",
+    "inference:opencode",
+    "models:huggingface",
+    "models:lmstudio",
+    "models:ollama",
+    "models:qvac",
+    "qvac:cli",
+    "qvac:engines",
+    "qvac:projects"
+  ]
+}
